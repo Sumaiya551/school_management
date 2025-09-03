@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Welcome to student profile</h1>
+    <h1>Name: {{ name }}</h1>
+    <h2>Age: {{ age }}</h2>
+    {% if age > 18 %}
+    <h3>You are adult so you will get driving license</h3> 
+    {% else %}
+    <h3>You are not adult so you will not get driving license</h2>
+    {% endif %}
+    <h1>This is our first html rangering</h1>
+
+    <table border = '1'>
+        <tr>
+            <th>Id</th>
+            <th>Subject Name</th>
+            <th>Marks</th>
+            <th>Grade</th>
+        </tr>
+        {% for subject in marks %}
+            <tr>
+                <td>{{ subject.id }}</td>
+                <td>{{ subject.subject }}</td>
+                <td>{{ subject.marks }}</td>
+                <td>
+                    {% if subject.marks >= 80 %}
+                        A+
+                    {% elif subject.marks >= 70 %}
+                        A
+                    {% elif subject.marks >= 60 %}
+                        A-
+                    {% elif subject.marks >= 50 %}
+                        B
+                    {% else %}
+                        F
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+
+        
+<!-- add value -->
+{{ age | add:"2"}}
+<!-- Divisible by  -->
+<h1>{{age | divisibleby:"2"}}</h1>
+<!-- Length -->
+<h1>{{"Hello World" | length}}</h1>
+<!-- Slice -->
+<h1>{{"Hello World" | slice:"2:5"}}</h1>
+<!-- Reverse -->
+<h1>{{"Hello World" | slice:"::-1"}}</h1>
+<!-- Capitalize -->
+<!-- Word Count -->
+<!-- Truncate words -->
+ <h1>{{Name | truncatewords:2}}</h1>
+  <h1>{{Name | truncatechars:4}}</h1>
+<!-- Make list -->
+<!-- Upper case -->
+<!-- Lower Case -->
+<!-- Join -->
+
+    </table>
+        
+</body>
+</html>
